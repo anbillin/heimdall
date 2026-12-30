@@ -1,0 +1,9 @@
+# Código de producto (worktrees), informes con datos de clientes y refinamientos: nunca a git.
+repos/
+informes/
+refinamientos/
+config/*.env
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

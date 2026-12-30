@@ -1,0 +1,170 @@
+[
+ {
+  "textPayload": "[info] 2026-12-03 10:20:06 [TORTILLA_API]  GET /accounting-accounts?offset=0&limit=50&sort[alias]=ASC  [304] {\"query\": {\"offset\": \"0\", \"limit\": \"50\", \"sort\": {\"alias\": \"ASC\"}}, \"duration\": \"25.44ms\"}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:06.615622163Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [CreateMultiplePaymentsUseCase] save: Starting batch save - paymentCount: 4, paymentIds: [\"d57f9b0a-17c2-4ed4-a645-1fa76d73f716\",\"cfd0f0e2-055a-4579-ad87-821a65ef2c8f\",\"02aa134f-4a6f-459c-8466-e842d6f8e14f\",\"e698b89c-077c-4698-8c8f-56f7c777b2f7\"], documentIds: [\"93874cf4-ca7b-406c-a701-fc907df9ceed\",\"c6c58ef3-9b05-4374-810b-7d3603ff6fe6\",\"e7be1cde-5d56-4d87-a835-e34d36848925\",\"f75dafbc-9319-4b3d-a520-14047758b59e\"]. [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.790438193Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [CreateMultiplePaymentsUseCase] save: All payments processed, executing saveAll - paymentCount: 4. [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.904780839Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [CreateMultiplePaymentsUseCase] save: Batch save completed successfully - paymentCount: 4. [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.904873885Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API]  POST /payments/multiple?&query[id][$in][0]=c6c58ef3-9b05-4374-810b-7d3603ff6fe6&query[id][$in][1]=93874cf4-ca7b-406c-a701-fc907df9ceed&query[id][$in][2]=f75dafbc-9319-4b3d-a520-14047758b59e&query[id][$in][3]=e7be1cde-5d56-4d87-a835-e34d36848925&query[documentType][$in][0]=INVOICE&&query[documentType][$in][1]=CORRECTIVE  [201] {\"method\": \"TRANSFER\", \"operationDate\": \"2026-12-03T10:20:06.262Z\", \"accountingAccountId\": \"df8ae6fc-65a5-4e76-903e-440904b2b679\", \"isVerifactu\": false, \"query\": {\"query\": {\"id\": {\"$in\": [\"c6c58ef3-9b05-4374-810b-7d3603ff6fe6\", \"93874cf4-ca7b-406c-a701-fc907df9ceed\", \"f75dafbc-9319-4b3d-a520-14047758b59e\", \"e7be1cde-5d56-4d87-a835-e34d36848925\"]}, \"documentType\": {\"$in\": [\"INVOICE\", \"CORRECTIVE\"]}}}, \"contentLength\": \"2797\", \"contentType\": \"application/json; charset=utf-8\", \"duration\": \"222.87ms\"}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.913408164Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.PAYMENT_CREATED [reqId]: be0bc411-bbda-4c75-88d8-20a6f9842977 [-] {\"entity\": {\"id\": \"d57f9b0a-17c2-4ed4-a645-1fa76d73f716\", \"status\": \"LINKED\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\"}, \"changes\": {\"id\": \"d57f9b0a-17c2-4ed4-a645-1fa76d73f716\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\", \"status\": \"LINKED\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.972792336Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.DOCUMENT_UPDATED [reqId]: bc4d06b9-3897-4cd9-8529-ded1ab632c1c [-] {\"originalEntity\": {\"id\": \"93874cf4-ca7b-406c-a701-fc907df9ceed\", \"identifier\": \"GM49\", \"status\": \"ISSUED\", \"paidStatus\": \"NOT_PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 0, \"version\": 3, \"updatedAt\": \"2026-11-25T11:59:27.465Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"entity\": {\"id\": \"93874cf4-ca7b-406c-a701-fc907df9ceed\", \"identifier\": \"GM49\", \"status\": \"ISSUED\", \"paidStatus\": \"PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 145.2, \"version\": 3, \"updatedAt\": \"2026-12-03T10:20:16.801Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"changes\": {\"totalAmountFromPayments\": 145.2, \"paidStatus\": \"PAID\", \"updatedAt\": \"2026-12-03T10:20:16.801Z\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.974982927Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.PAYMENT_CREATED [reqId]: f38c8181-785f-42af-8d7a-ebf0063085cf [-] {\"entity\": {\"id\": \"cfd0f0e2-055a-4579-ad87-821a65ef2c8f\", \"status\": \"LINKED\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\"}, \"changes\": {\"id\": \"cfd0f0e2-055a-4579-ad87-821a65ef2c8f\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\", \"status\": \"LINKED\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.977484226Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.PAYMENT_CREATED [reqId]: f6cfe50d-c564-4b9b-ab08-7903ded90bf1 [-] {\"entity\": {\"id\": \"02aa134f-4a6f-459c-8466-e842d6f8e14f\", \"status\": \"LINKED\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\"}, \"changes\": {\"id\": \"02aa134f-4a6f-459c-8466-e842d6f8e14f\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\", \"status\": \"LINKED\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.980095222Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.DOCUMENT_UPDATED [reqId]: a93094d6-1d8d-439b-ad5e-8ffd8412d332 [-] {\"originalEntity\": {\"id\": \"e7be1cde-5d56-4d87-a835-e34d36848925\", \"identifier\": \"GM99\", \"status\": \"ISSUED\", \"paidStatus\": \"NOT_PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 0, \"version\": 3, \"updatedAt\": \"2026-11-25T12:01:50.716Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"entity\": {\"id\": \"e7be1cde-5d56-4d87-a835-e34d36848925\", \"identifier\": \"GM99\", \"status\": \"ISSUED\", \"paidStatus\": \"PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 145.2, \"version\": 3, \"updatedAt\": \"2026-12-03T10:20:16.803Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"changes\": {\"updatedAt\": \"2026-12-03T10:20:16.803Z\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.982245424Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.PAYMENT_CREATED [reqId]: 5285b91c-f75c-44c3-9b20-6e15c282cf2d [-] {\"entity\": {\"id\": \"e698b89c-077c-4698-8c8f-56f7c777b2f7\", \"status\": \"LINKED\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\"}, \"changes\": {\"id\": \"e698b89c-077c-4698-8c8f-56f7c777b2f7\", \"updatedAt\": \"2026-12-03T10:20:16.748Z\", \"amount\": 145.2, \"method\": \"TRANSFER\", \"type\": \"INCOME\", \"status\": \"LINKED\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.984658881Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.DOCUMENT_UPDATED [reqId]: 12b70bd9-ad8a-4f8f-ad05-84d61a338ed7 [-] {\"originalEntity\": {\"id\": \"f75dafbc-9319-4b3d-a520-14047758b59e\", \"identifier\": \"GM56\", \"status\": \"ISSUED\", \"paidStatus\": \"NOT_PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 0, \"version\": 3, \"updatedAt\": \"2026-11-25T12:00:13.958Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"entity\": {\"id\": \"f75dafbc-9319-4b3d-a520-14047758b59e\", \"identifier\": \"GM56\", \"status\": \"ISSUED\", \"paidStatus\": \"PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 145.2, \"version\": 3, \"updatedAt\": \"2026-12-03T10:20:16.803Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"changes\": {\"updatedAt\": \"2026-12-03T10:20:16.803Z\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.986999721Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:16 [TORTILLA_API] EMIT EVENT production.DOCUMENT_UPDATED [reqId]: 8ea2a2e3-7751-47f0-b329-f1bfeb480f67 [-] {\"originalEntity\": {\"id\": \"c6c58ef3-9b05-4374-810b-7d3603ff6fe6\", \"identifier\": \"GM21\", \"status\": \"ISSUED\", \"paidStatus\": \"NOT_PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 0, \"version\": 3, \"updatedAt\": \"2026-11-25T11:58:41.771Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"entity\": {\"id\": \"c6c58ef3-9b05-4374-810b-7d3603ff6fe6\", \"identifier\": \"GM21\", \"status\": \"ISSUED\", \"paidStatus\": \"PAID\", \"isPaid\": false, \"paidAmount\": 0, \"totalAmountFromPayments\": 145.2, \"version\": 3, \"updatedAt\": \"2026-12-03T10:20:16.880Z\", \"totals\": {\"paidAmount\": 0, \"amountDue\": 145.2, \"total\": 145.2}}, \"changes\": {\"totalAmountFromPayments\": 145.2, \"paidStatus\": \"PAID\", \"updatedAt\": \"2026-12-03T10:20:16.880Z\"}}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:16.995107578Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ },
+ {
+  "textPayload": "[info] 2026-12-03 10:20:51 [TORTILLA_API]  GET /businesses/current/analytics  [200] {\"query\": {}, \"contentLength\": \"1174\", \"contentType\": \"application/json; charset=utf-8\", \"duration\": \"22.72ms\"}  [sessionId]: dd4a9a1c-7c7d-4f14-8fd1-76063a8d25c6",
+  "timestamp": "2026-12-03T10:20:51.294392831Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "container_name": "tortilla",
+    "pod_name": "tortilla-fd79c6bbf-2krd9"
+   }
+  }
+ }
+]

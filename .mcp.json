@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp"
+    },
+    "gofrera-pro": {
+      "type": "stdio",
+      "command": "/Users/a.nieto/Documents/Heimdall/scripts/gofrera-mcp.sh",
+      "args": [
+        "production"
+      ]
+    },
+    "gofrera-support": {
+      "type": "stdio",
+      "command": "/Users/a.nieto/Documents/Heimdall/scripts/gofrera-mcp.sh",
+      "args": [
+        "support"
+      ]
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}
