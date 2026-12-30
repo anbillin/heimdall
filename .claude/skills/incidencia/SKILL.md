@@ -1,14 +1,22 @@
 ---
 name: incidencia
-description: Investiga una incidencia de usuario a partir de su ticket de Jira (o del texto pegado) cruzando datos de producción, logs de Cloud Logging y el código de tortilla y gofre, y escribe el informe de diagnóstico, la respuesta sugerida para SAT, la propuesta de fix y la corrección de datos propuesta. Úsala cuando el usuario pida investigar, diagnosticar o analizar una incidencia, un ticket de SAT o una clave de Jira.
-argument-hint: <CLAVE-JIRA | texto del ticket>
+description: Investiga una incidencia de usuario a partir de su ticket de Jira (o del texto pegado) cruzando datos de producción, logs de Cloud Logging y el código de tortilla y gofre, y escribe el informe de diagnóstico, la respuesta sugerida para SAT, la propuesta de fix y la corrección de datos propuesta. Úsala cuando el usuario pida investigar, diagnosticar o analizar una incidencia, un ticket de SAT o una clave de Jira, o retomar una incidencia ya investigada con una duda o una novedad.
+argument-hint: <CLAVE-JIRA | texto del ticket> [duda o novedad]
 ---
 
 # Investigar una incidencia
 
-Entrada: `$ARGUMENTS` (clave de Jira, o el texto del ticket pegado).
+Entrada: `$ARGUMENTS` (clave de Jira, o el texto del ticket pegado; opcionalmente, una duda o una novedad sobre una incidencia ya investigada).
 
 Trabajas en solo lectura. El usuario está presente y conoce el producto: cuando te falte información, pregúntale en lugar de suponer (ver "Cuándo preguntar").
+
+## Modo
+
+- Si **no existe** `informes/<CLAVE>/informe.md` → **primera pasada**: pasos 1 a 9.
+- Si **existe** → **segunda pasada** (ver "Segunda pasada: retomar una incidencia"). No se repite la investigación.
+- Si existe y el usuario pide de forma expresa rehacerla desde cero, haz la primera pasada; antes de sobrescribir, renombra los entregables anteriores con el sufijo `-anterior-<AAAA-MM-DD>` y anótalo en `seguimiento.md`.
+
+Sin clave de Jira, la carpeta es la fecha y un nombre corto: para retomarla, busca en `informes/` la que corresponda y, si hay duda, pregunta cuál.
 
 ## Cuándo preguntar
 
@@ -60,6 +68,7 @@ python3 scripts/logs.py --ids <uuids> --desde <UTC> --hasta <UTC>
 - Mira en este orden: respuestas ≥400, líneas `!! NO ESCRITO en BBDD`, eventos que faltan o sobran respecto a lo esperado, orden y milisegundos de los eventos, logs del caso de uso.
 - Que no haya `ERROR` no significa que no haya fallo.
 - Si no hay entradas, comprueba la ventana y los uuid antes de concluir que los logs han caducado por retención.
+- Guarda siempre en `informes/<CLAVE>/` la salida de las consultas que sustentan el informe (`logs-<qué>.txt`, con el comando en la primera línea): al retomar la incidencia los logs pueden haber caducado.
 
 ## 6. Código
 
@@ -90,7 +99,7 @@ Se usa desde el principio, no al llegar aquí:
 
 Escribe en `informes/<CLAVE>/` (si no hay clave, usa la fecha y un nombre corto):
 
-- `informe.md`, siguiendo `plantilla-informe.md` de esta skill.
+- `informe.md`, siguiendo `plantilla-informe.md` de esta skill. La sección «Notas para retomar» es obligatoria: es lo que permite una segunda pasada sin repetir trabajo.
 - `respuesta-sat.md`: texto breve y no técnico que SAT pueda adaptar. Qué ha pasado, si sus datos están bien, qué puede hacer mientras tanto y qué no debe hacer (p. ej. no repetir la operación). Sin prometer fechas ni dar por confirmada una hipótesis.
 - `prompt-implementacion.md`: el prompt para pegar en una sesión nueva de Claude Code que implemente el fix propuesto, siguiendo `plantilla-prompt-implementacion.md` de esta skill. Esa sesión no tendrá este contexto ni acceso a producción: el prompt debe bastarse solo. Escríbelo solo si hay un fix de código que proponer; si la causa no está en el código o no está determinada, no lo crees y dilo en el resumen. La rama del fix parte de la base del repo (`repos/BASE.txt`): la rama `hotfix/batch-from-X-Y-Z` o, si no existe, el tag desplegado; nunca de `development`. Si el fix toca tortilla y gofre, escribe uno por repo (`prompt-implementacion-tortilla.md` y `prompt-implementacion-gofre.md`): cada uno tiene su base.
 
@@ -112,6 +121,38 @@ Pregúntate tres cosas para decidir qué anotar: qué busqué en vano, qué habr
 Si una señal se ha visto ya en dos tickets y se puede detectar de forma mecánica, propón al usuario añadirla como detector a `scripts/logs.py` en lugar de dejarla como nota.
 
 Termina con un resumen de cinco líneas en el chat, las rutas de los ficheros y una línea con lo que has añadido al conocimiento.
+
+## Segunda pasada: retomar una incidencia
+
+La entrada es la clave más una duda o una novedad (en `$ARGUMENTS` o en el texto pegado). Si solo viene la clave, sigue hasta el paso 2 y, si no aparece nada nuevo, pregunta al usuario qué quiere retomar.
+
+1. **Recarga el contexto.** Lee todo `informes/<CLAVE>/`: `informe.md`, `seguimiento.md` si existe, `respuesta-sat.md`, los prompts de implementación y los logs guardados. Abre el patrón de `conocimiento/patrones/` que cite la clave y su estado actual. Los informes anteriores a esta sección no tienen «Notas para retomar»: usa «Consultas utilizadas» y los logs guardados.
+2. **Mira qué ha cambiado desde el informe:**
+   - Jira: vuelve a leer el ticket. Los comentarios o cambios de estado posteriores a la fecha del informe (o de la última entrada de `seguimiento.md`) son novedades, aunque el usuario no las mencione; dilo.
+   - Código: compara `repos/BASE.txt` con la tabla «Código analizado». Si la base o el tag desplegado han cambiado, comprueba los ficheros citados (`git -C repos/<repo> log <commit del informe>..HEAD -- <rutas>`). Si `BASE.txt` no es de hoy y la entrada exige mirar código, pide `scripts/sync-repos.sh`.
+3. **Clasifica la entrada** y actúa según el caso. Si no está claro cuál es, pregunta.
+   - **Duda** (el usuario quiere entender o comprobar algo): respóndela en el chat desde lo ya investigado, separando hechos, inferencias e hipótesis. Consulta datos, logs o código solo si lo guardado no basta. No reescribas los entregables. Si la respuesta descubre un error u omisión en el informe, trátala a partir de ahí como novedad.
+   - **Novedad** (dato nuevo de SAT o del cliente, otro afectado, el problema se repite, una hipótesis se confirma o se descarta, el fix se fusiona o se despliega, el fix no lo resuelve): investiga solo lo que la novedad cambia, con los pasos 2 a 6 que hagan falta, partiendo de los uuid, ventanas y `sessionId` de las notas. No repitas los caminos descartados salvo que la novedad los reabra; si los reabre, dilo.
+4. **Si la novedad contradice el informe**, dilo de forma destacada antes de tocar nada: qué afirmaba, qué muestra la evidencia nueva y qué queda invalidado (causa, alcance, fix, corrección de datos, respuesta a SAT).
+5. **Actualiza los entregables afectados** (solo con novedad):
+   - `informe.md`: corrige las secciones afectadas; no añadas un apéndice que contradiga el cuerpo. Lo que deja de ser cierto se elimina del cuerpo y queda resumido en `seguimiento.md`. Mueve las hipótesis confirmadas a hechos, con su respaldo, y actualiza «Resumen rápido» y «Notas para retomar».
+   - `respuesta-sat.md`: reescríbela si cambia lo que hay que decir al cliente. Si SAT ya pudo enviar la anterior, indica en el chat qué cambia respecto a ella.
+   - `prompt-implementacion*.md`: rehazlo si cambian la causa, el fix o la base. Si el usuario ya pudo haberlo usado, avisa en el chat de qué cambia.
+   - Logs nuevos: guárdalos en la carpeta.
+6. **Escribe en `informes/<CLAVE>/seguimiento.md`** (créalo si no existe) una entrada fechada, la más reciente arriba, también para las dudas:
+
+   ```markdown
+   ## <AAAA-MM-DD> · duda | novedad · <título corto>
+
+   - **Entrada:** qué se preguntó o qué novedad llegó, y de dónde (usuario, comentario de Jira, SAT).
+   - **Qué se consultó:** consultas y comandos nuevos, o "nada: respondido desde el informe".
+   - **Resultado:** la respuesta o el hallazgo, en dos o tres líneas, con hechos e hipótesis separados.
+   - **Cambios:** ficheros actualizados y qué cambió en cada uno, o "ninguno".
+   - **Sigue abierto:** lo pendiente y cómo cerrarlo.
+   ```
+
+7. **Conocimiento** (paso 9, solo lo que cambie): estado del patrón y una línea en su historial si la novedad lo mueve (`hipótesis` → `confirmado` → `fix en curso` → `corregido en vX.Y.Z`), señales nuevas, correcciones a `sistema/` y `herramientas.md`, e `INDICE.md`. Una duda resuelta sin hallazgos no toca el conocimiento.
+8. **Cierra en el chat** con: la respuesta o el hallazgo, qué cambió en cada fichero (o que no cambió nada), qué sigue abierto y una línea con lo añadido al conocimiento.
 
 ## Reglas
 

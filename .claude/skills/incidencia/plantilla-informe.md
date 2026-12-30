@@ -65,3 +65,15 @@ Consulta sugerida para medirlo (sin ejecutarla si es costosa) y qué resultado c
 ## Consultas utilizadas
 
 Herramientas MCP con sus parámetros y comandos de `scripts/logs.py`, para poder reproducir la investigación.
+
+## Notas para retomar
+
+Lo que necesita quien retome la incidencia para no repetir trabajo. Sin datos personales.
+
+- **Fecha de la investigación** y fecha del último comentario de Jira leído.
+- **Ventanas temporales** usadas (UTC) y de qué `createdAt` / `updatedAt` salen.
+- **`sessionId`** encontrados y a qué operación corresponde cada uno.
+- **Logs guardados:** ficheros de esta carpeta y qué contiene cada uno.
+- **Caminos descartados:** qué se comprobó y no era, con la evidencia que lo descarta.
+- **Sin comprobar:** lo que no se pudo consultar y por qué (fuente caída, sin acceso, retención).
+- **Pendiente:** hipótesis por confirmar y qué novedad obligaría a revisar el informe.

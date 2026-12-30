@@ -2,7 +2,7 @@
 
 Workspace del producto de facturación con dos usos:
 
-- **Incidencias de usuario** (tickets de Jira que redacta SAT): skill `/incidencia <CLAVE-JIRA>`, que cruza ticket, datos de producción, logs y código desplegado.
+- **Incidencias de usuario** (tickets de Jira que redacta SAT): skill `/incidencia <CLAVE-JIRA>`, que cruza ticket, datos de producción, logs y código desplegado. Relanzada sobre una incidencia ya investigada (`/incidencia <CLAVE-JIRA> <duda o novedad>`), la retoma sin repetir la investigación.
 - **Refinamiento de tareas** (historias de Jira que redacta Producto): skill `/refinamiento <CLAVE-JIRA>`, que cruza la tarea, el diseño de Figma y el código de `development`, y prepara preguntas para Producto, informes y prompt de implementación. Relanzada con las respuestas, los actualiza.
 
 ## Reglas
@@ -62,7 +62,7 @@ Convenciones de tortilla que condicionan la búsqueda:
 
 ## Salidas
 
-- `informes/<CLAVE>/informe.md`, `respuesta-sat.md` y, si hay fix de código que proponer, `prompt-implementacion.md` (uno por repo si toca los dos; fuera de git).
+- `informes/<CLAVE>/informe.md`, `respuesta-sat.md` y, si hay fix de código que proponer, `prompt-implementacion.md` (uno por repo si toca los dos; fuera de git). También los logs que sustentan el informe (`logs-*.txt`) y, cuando la incidencia se retoma, `seguimiento.md` con una entrada fechada por duda o novedad.
 - `refinamientos/<CLAVE>/` (fuera de git): `01-solicitud.md`, `02-resumen-ejecutivo.md`, `03-implementacion.md`, `04-plan-pruebas.md` (para QA), `05-prompt-implementacion.md` (uno por repo si toca los dos) y `preguntas-producto.md`.
 - `conocimiento/` (en git, sin datos personales): memoria entre incidencias y refinamientos (`sistema/` lo leen y actualizan las dos skills). `INDICE.md` es la entrada; `patrones/` son fallos diagnosticados, `sistema/` cómo funciona cada área, `herramientas.md` recetas y limitaciones de las consultas. La skill lo lee al empezar y lo actualiza al terminar.
 
